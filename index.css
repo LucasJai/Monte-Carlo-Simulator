@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-[#FBF9F5] text-[#2D2D2D] selection:bg-[#2383E2]/20;
+    font-family: var(--font-sans);
+  }
+}
+
+/* Custom Notion-like scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #E6E1DC;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #D8D2CB;
+}
+
+.notion-card {
+  @apply bg-white border border-[#E6E1DC] rounded-lg shadow-[0_1px_3px_rgba(0,0,0,0.02)] transition-all duration-200;
+}
+
+.notion-input {
+  @apply w-full bg-white border border-[#E6E1DC] rounded px-3 py-2 focus:outline-none focus:border-[#2D2D2D] transition-all font-sans text-sm text-[#2D2D2D] placeholder:text-[#ADAAA4];
+}
+
+.notion-button-primary {
+  @apply bg-[#2D2D2D] hover:bg-[#1A1A1A] text-white px-4 py-2 rounded text-sm font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed shadow-sm;
+}
+
+.notion-button-secondary {
+  @apply bg-white hover:bg-[#F8F5F2] text-[#2D2D2D] border border-[#E6E1DC] px-4 py-2 rounded text-sm font-medium transition-colors disabled:opacity-50 shadow-sm;
+}
+
+.notion-label {
+  @apply text-[11px] font-bold text-[#5F5E5B] mb-2 block uppercase tracking-[0.05em];
+}
